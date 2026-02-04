@@ -1,0 +1,916 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nikaah Ceremony | Maideensha & Haseena</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&family=Great+Vibes&family=Poppins:wght@300;400;500&family=Noto+Naskh+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --gold: #d4af37;
+            --rose-gold: #b76e79;
+            --ivory: #fffef0;
+            --champagne: #f7e7ce;
+            --deep-burgundy: #800020;
+            --soft-brown: #8b5a2b;
+            --dark-charcoal: #2c2c2c;
+        }
+
+        body {
+            font-family: 'Cormorant Garamond', serif;
+            background-color: var(--ivory);
+            color: var(--dark-charcoal);
+            line-height: 1.8;
+            overflow-x: hidden;
+            background-image: 
+                radial-gradient(circle at 10% 20%, rgba(255, 250, 240, 0.1) 0%, transparent 20%),
+                radial-gradient(circle at 90% 80%, rgba(215, 175, 119, 0.05) 0%, transparent 20%);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 30px;
+        }
+
+        /* Header & Hero Section */
+        .hero {
+            min-height: 100vh;
+            background: linear-gradient(rgba(255, 254, 240, 0.9), rgba(255, 254, 240, 0.95)), 
+                        url('https://images.unsplash.com/photo-1519225421980-715cb0215aed?ixlib=rb-4.0.3&auto=format&fit=crop&w=1950&q=80');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            padding: 40px 20px;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 800px;
+            padding: 40px;
+            background-color: rgba(255, 254, 240, 0.95);
+            border-radius: 8px;
+            box-shadow: 0 20px 60px rgba(139, 90, 43, 0.1);
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            animation: fadeInUp 1.5s ease-out;
+        }
+
+        .arabic-text {
+            font-family: 'Noto Naskh Arabic', serif;
+            font-size: 2.8rem;
+            color: var(--deep-burgundy);
+            margin-bottom: 20px;
+            line-height: 1.4;
+            position: relative;
+            padding-bottom: 15px;
+        }
+
+        .arabic-text::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 120px;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--gold), transparent);
+        }
+
+        .invitation-text {
+            font-size: 1.2rem;
+            color: var(--soft-brown);
+            margin-bottom: 30px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            font-weight: 300;
+            position: relative;
+            display: inline-block;
+            padding: 0 15px;
+        }
+
+        .invitation-text::before, .invitation-text::after {
+            content: '✻';
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--rose-gold);
+            font-size: 1rem;
+        }
+
+        .invitation-text::before {
+            left: -5px;
+        }
+
+        .invitation-text::after {
+            right: -5px;
+        }
+
+        .names-container {
+            margin: 30px 0;
+            position: relative;
+        }
+
+        .name {
+            font-family: 'Great Vibes', cursive;
+            font-size: 4rem;
+            font-weight: 400;
+            color: var(--gold);
+            margin: 5px 0;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+            letter-spacing: 2px;
+            position: relative;
+            display: inline-block;
+            padding: 0 30px;
+        }
+
+        .name::before, .name::after {
+            content: '❁';
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--rose-gold);
+            font-size: 2rem;
+            opacity: 0.8;
+        }
+
+        .name::before {
+            left: 0;
+        }
+
+        .name::after {
+            right: 0;
+        }
+
+        .and {
+            font-size: 2.2rem;
+            color: var(--rose-gold);
+            margin: 15px 0;
+            font-weight: 300;
+            font-family: 'Great Vibes', cursive;
+            letter-spacing: 3px;
+        }
+
+        /* Date & Time Section */
+        .date-time-section {
+            padding: 60px 0;
+            position: relative;
+            background-color: var(--champagne);
+            overflow: hidden;
+        }
+
+        .date-time-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: center;
+            max-width: 800px;
+            margin: 0 auto;
+            background-color: rgba(255, 254, 240, 0.95);
+            border-radius: 10px;
+            padding: 30px 20px;
+            box-shadow: 0 10px 30px rgba(139, 90, 43, 0.1);
+            position: relative;
+            z-index: 2;
+            border: 1px solid rgba(212, 175, 55, 0.2);
+        }
+
+        .date-item {
+            flex: 1;
+            min-width: 180px;
+            text-align: center;
+            padding: 20px;
+            margin: 5px;
+            position: relative;
+            transition: transform 0.3s ease;
+        }
+
+        .date-item:hover {
+            transform: translateY(-5px);
+        }
+
+        .date-item h3 {
+            font-size: 1.3rem;
+            color: var(--deep-burgundy);
+            margin-bottom: 10px;
+            font-weight: 500;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .date-item p {
+            font-size: 2.2rem;
+            color: var(--gold);
+            font-weight: 600;
+            font-family: 'Cormorant Garamond', serif;
+            position: relative;
+            display: inline-block;
+            padding: 8px 0;
+        }
+
+        .date-item p::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--gold), transparent);
+        }
+
+        /* Compact Countdown Section */
+        .countdown-section {
+            padding: 60px 0;
+            background: linear-gradient(135deg, var(--deep-burgundy) 0%, #5a001a 100%);
+            color: var(--ivory);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .countdown-container {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 30px;
+            position: relative;
+            z-index: 2;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .countdown-item {
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            padding: 20px 15px;
+            min-width: 120px;
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            transition: transform 0.3s ease;
+        }
+
+        .countdown-item:hover {
+            transform: translateY(-5px);
+            background-color: rgba(255, 255, 255, 0.15);
+        }
+
+        .countdown-value {
+            font-size: 2.5rem;
+            font-weight: 600;
+            margin-bottom: 5px;
+            font-family: 'Cormorant Garamond', serif;
+            color: var(--gold);
+        }
+
+        .countdown-label {
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--champagne);
+        }
+
+        .section-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2.2rem;
+            color: var(--gold);
+            margin-bottom: 20px;
+            position: relative;
+            display: inline-block;
+            font-weight: 600;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            width: 80px;
+            height: 2px;
+            background: linear-gradient(90deg, var(--gold), var(--rose-gold));
+            bottom: -8px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        /* Venue Section */
+        .venue-section {
+            padding: 60px 0;
+            text-align: center;
+            background-color: var(--ivory);
+            position: relative;
+        }
+
+        .venue-container {
+            max-width: 700px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 2;
+        }
+
+        .venue-details {
+            background-color: rgba(255, 254, 240, 0.95);
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(139, 90, 43, 0.1);
+            margin-top: 20px;
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            position: relative;
+        }
+
+        .venue-details::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, var(--gold), var(--rose-gold));
+        }
+
+        .venue-name {
+            font-size: 2rem;
+            color: var(--gold);
+            margin-bottom: 10px;
+            font-weight: 600;
+            font-family: 'Cormorant Garamond', serif;
+        }
+
+        .venue-address {
+            font-size: 1.2rem;
+            color: var(--soft-brown);
+            margin-bottom: 20px;
+            font-weight: 400;
+        }
+
+        /* Prayer Section */
+        .prayer-section {
+            padding: 60px 0;
+            background-color: var(--champagne);
+            text-align: center;
+            position: relative;
+        }
+
+        .prayer-container {
+            max-width: 700px;
+            margin: 0 auto;
+            padding: 30px;
+            background-color: rgba(255, 254, 240, 0.9);
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(139, 90, 43, 0.1);
+            border: 1px solid rgba(212, 175, 55, 0.2);
+        }
+
+        .prayer-text {
+            font-size: 1.5rem;
+            color: var(--deep-burgundy);
+            font-style: italic;
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+
+        .prayer-text::before, .prayer-text::after {
+            content: '"';
+            font-size: 2rem;
+            color: var(--gold);
+            font-family: 'Great Vibes', cursive;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--dark-charcoal);
+            color: var(--champagne);
+            padding: 50px 0 30px;
+            text-align: center;
+            position: relative;
+        }
+
+        .footer-content {
+            max-width: 700px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 2;
+        }
+
+        .footer-text {
+            font-size: 1.1rem;
+            margin-bottom: 20px;
+            line-height: 1.7;
+        }
+
+        .footer-blessing {
+            font-style: italic;
+            font-size: 1.2rem;
+            color: var(--gold);
+            margin: 25px 0;
+            font-family: 'Cormorant Garamond', serif;
+            font-weight: 500;
+        }
+
+        .floral-divider {
+            width: 150px;
+            height: 30px;
+            margin: 30px auto;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 150 30'%3E%3Cpath d='M15,15 Q30,5 45,15 T75,15 T105,15' stroke='%23d4af37' fill='none' stroke-width='2' stroke-dasharray='5,5'/%3E%3Ccircle cx='15' cy='15' r='3' fill='%23d4af37'/%3E%3Ccircle cx='45' cy='15' r='3' fill='%23d4af37'/%3E%3Ccircle cx='75' cy='15' r='3' fill='%23d4af37'/%3E%3Ccircle cx='105' cy='15' r='3' fill='%23d4af37'/%3E%3Ccircle cx='135' cy='15' r='3' fill='%23d4af37'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: center;
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0) rotate(0deg);
+            }
+            50% {
+                transform: translateY(-15px) rotate(5deg);
+            }
+        }
+
+        .floating {
+            animation: float 5s ease-in-out infinite;
+        }
+
+        /* Heart Balloons Button */
+        .heart-balloons-btn {
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--rose-gold), var(--deep-burgundy));
+            border-radius: 50%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+            z-index: 100;
+            box-shadow: 0 5px 20px rgba(183, 110, 121, 0.4);
+            transition: all 0.3s ease;
+            border: 2px solid var(--gold);
+        }
+
+        .heart-balloons-btn:hover {
+            transform: scale(1.1) rotate(5deg);
+            box-shadow: 0 10px 25px rgba(183, 110, 121, 0.6);
+        }
+
+        .heart-balloons-btn span {
+            font-size: 0.6rem;
+            margin-top: 3px;
+            letter-spacing: 0.5px;
+        }
+
+        /* Heart Balloons Animation */
+        .heart-balloon {
+            position: fixed;
+            font-size: 2rem;
+            color: #ff4081;
+            z-index: 99;
+            pointer-events: none;
+            opacity: 0;
+            animation: balloonFloat 6s ease-in forwards;
+        }
+
+        @keyframes balloonFloat {
+            0% {
+                transform: translateY(0) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .hero-content {
+                padding: 25px 15px;
+            }
+            
+            .arabic-text {
+                font-size: 2.2rem;
+            }
+            
+            .name {
+                font-size: 3rem;
+                padding: 0 20px;
+            }
+            
+            .date-time-container {
+                flex-direction: column;
+                padding: 25px 15px;
+            }
+            
+            .date-item {
+                width: 100%;
+                min-width: unset;
+                padding: 15px;
+            }
+            
+            .countdown-item {
+                min-width: 100px;
+                padding: 15px 10px;
+            }
+            
+            .countdown-value {
+                font-size: 2rem;
+            }
+
+            .heart-balloons-btn {
+                width: 50px;
+                height: 50px;
+                font-size: 1.2rem;
+                bottom: 15px;
+                left: 15px;
+            }
+
+            .section-title {
+                font-size: 1.8rem;
+            }
+
+            .venue-name {
+                font-size: 1.6rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .arabic-text {
+                font-size: 1.8rem;
+            }
+            
+            .name {
+                font-size: 2.2rem;
+            }
+            
+            .date-item p {
+                font-size: 1.8rem;
+            }
+            
+            .countdown-item {
+                min-width: 80px;
+                padding: 12px 8px;
+            }
+            
+            .countdown-value {
+                font-size: 1.8rem;
+            }
+        }
+
+        /* Decorative Elements */
+        .gold-leaf {
+            position: absolute;
+            font-size: 2rem;
+            color: var(--gold);
+            opacity: 0.15;
+            z-index: 1;
+        }
+
+        .leaf-1 { top: 10%; left: 5%; transform: rotate(45deg); }
+        .leaf-2 { top: 20%; right: 7%; transform: rotate(-30deg); }
+        .leaf-3 { bottom: 15%; left: 8%; transform: rotate(15deg); }
+        .leaf-4 { bottom: 25%; right: 10%; transform: rotate(-60deg); }
+
+        /* Scroll to Top Button */
+        .scroll-top {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            width: 45px;
+            height: 45px;
+            background-color: var(--deep-burgundy);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            font-size: 1.2rem;
+            cursor: pointer;
+            z-index: 100;
+            opacity: 0;
+            transition: all 0.3s ease;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        .scroll-top.visible {
+            opacity: 1;
+        }
+
+        .scroll-top:hover {
+            background-color: var(--gold);
+            transform: translateY(-3px);
+        }
+    </style>
+</head>
+<body>
+    <!-- Heart Balloons Button -->
+    <div class="heart-balloons-btn" id="heartBalloonBtn">
+        <i class="fas fa-heart"></i>
+        <span>Love</span>
+    </div>
+
+    <!-- Scroll to Top Button -->
+    <div class="scroll-top" id="scrollTopBtn">
+        <i class="fas fa-chevron-up"></i>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="gold-leaf leaf-1">❁</div>
+        <div class="gold-leaf leaf-2 floating">❁</div>
+        
+        <div class="container">
+            <div class="hero-content">
+                <h1 class="arabic-text">إِنَّ اللَّهَ وَإِيمَانُ</h1>
+                <p class="invitation-text">We invite you to the Nikaah ceremony of</p>
+                
+                <div class="names-container">
+                    <div class="name">Maideensha</div>
+                    <div class="and">&</div>
+                    <div class="name">Haseena</div>
+                </div>
+                
+                <div class="floral-divider"></div>
+                
+                <div class="date-time-container">
+                    <div class="date-item">
+                        <h3>June</h3>
+                        <p>11</p>
+                    </div>
+                    <div class="date-item">
+                        <h3>Year</h3>
+                        <p>2026</p>
+                    </div>
+                    <div class="date-item">
+                        <h3>Time</h3>
+                        <p>11:30 AM</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="gold-leaf leaf-3 floating" style="animation-delay: 2s;">❁</div>
+        <div class="gold-leaf leaf-4">❁</div>
+    </section>
+
+    <!-- Compact Countdown Section -->
+    <section class="countdown-section">
+        <div class="container">
+            <h2 class="section-title">Counting the Moments</h2>
+            <p style="text-align: center; color: rgba(255, 255, 255, 0.9); font-size: 1.1rem; max-width: 600px; margin: 0 auto 20px;">Every moment brings us closer to our blessed union</p>
+            
+            <div class="countdown-container" id="countdown">
+                <div class="countdown-item">
+                    <div class="countdown-value" id="days">00</div>
+                    <div class="countdown-label">Days</div>
+                </div>
+                <div class="countdown-item">
+                    <div class="countdown-value" id="hours">00</div>
+                    <div class="countdown-label">Hours</div>
+                </div>
+                <div class="countdown-item">
+                    <div class="countdown-value" id="minutes">00</div>
+                    <div class="countdown-label">Minutes</div>
+                </div>
+                <div class="countdown-item">
+                    <div class="countdown-value" id="seconds">00</div>
+                    <div class="countdown-label">Seconds</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Venue Section -->
+    <section class="venue-section">
+        <div class="container">
+            <h2 class="section-title">Venue</h2>
+            <div class="venue-container">
+                <div class="venue-details">
+                    <h3 class="venue-name">Maraicar Jamia Masjid</h3>
+                    <p class="venue-address">Nagapattinam, Tamil Nadu, India</p>
+                    <div class="floral-divider"></div>
+                    <p>We cordially invite you to join us in celebrating this blessed union at the Maraicar Jamia Masjid in Nagapattinam. Your presence will add joy and blessings to our special day.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Prayer Section -->
+    <section class="prayer-section">
+        <div class="container">
+            <div class="prayer-container">
+                <h2 class="section-title">A Prayer for Our Union</h2>
+                <p class="prayer-text">
+                    Oh Allah, bless this union with Your infinite mercy. Grant us patience, understanding, and unwavering faith in each other and in You.
+                </p>
+                <div class="floral-divider"></div>
+                <p style="margin-top: 20px; font-size: 1.1rem; color: var(--soft-brown);">
+                    We humbly request your prayers and blessings as we embark on this beautiful journey of marriage.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <p class="footer-text">With hearts full of gratitude and joy, we humbly request the honor of your presence at our Nikaah ceremony.</p>
+                
+                <p class="footer-blessing">May Allah bless our union with love, happiness, and prosperity.</p>
+                
+                <div class="floral-divider"></div>
+                
+                <div style="margin-top: 30px;">
+                    <p style="color: var(--gold); font-size: 1rem; margin-bottom: 8px;">With warmest regards,</p>
+                    <p style="font-size: 1.8rem; color: var(--champagne); font-family: 'Great Vibes', cursive; letter-spacing: 1px;">Maideensha & Haseena</p>
+                </div>
+                
+                <p style="margin-top: 30px; color: rgba(255, 255, 255, 0.6); font-size: 0.9rem;">&copy; 2026 - A Blessed Union</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Compact Countdown Timer
+        function updateCountdown() {
+            const weddingDate = new Date('June 11, 2026 11:30:00').getTime();
+            const now = new Date().getTime();
+            const timeLeft = weddingDate - now;
+            
+            if (timeLeft < 0) {
+                document.getElementById('days').innerHTML = "00";
+                document.getElementById('hours').innerHTML = "00";
+                document.getElementById('minutes').innerHTML = "00";
+                document.getElementById('seconds').innerHTML = "00";
+                return;
+            }
+            
+            const days = Math.floor(timeLeft / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((timeLeft % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((timeLeft % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((timeLeft % (1000 * 60)) / 1000);
+            
+            document.getElementById('days').innerHTML = days.toString().padStart(2, '0');
+            document.getElementById('hours').innerHTML = hours.toString().padStart(2, '0');
+            document.getElementById('minutes').innerHTML = minutes.toString().padStart(2, '0');
+            document.getElementById('seconds').innerHTML = seconds.toString().padStart(2, '0');
+        }
+        
+        // Update countdown every second
+        setInterval(updateCountdown, 1000);
+        updateCountdown(); // Initial call
+        
+        // Heart Balloons Animation
+        const heartBalloonBtn = document.getElementById('heartBalloonBtn');
+        
+        heartBalloonBtn.addEventListener('click', function() {
+            createHeartBalloons();
+            
+            // Add click effect
+            heartBalloonBtn.style.transform = 'scale(0.9)';
+            setTimeout(() => {
+                heartBalloonBtn.style.transform = 'scale(1)';
+            }, 200);
+        });
+        
+        function createHeartBalloons() {
+            const colors = ['#ff4081', '#ff79b0', '#ff5252', '#ff8a80', '#ff80ab'];
+            const balloonCount = 12;
+            
+            for (let i = 0; i < balloonCount; i++) {
+                setTimeout(() => {
+                    const balloon = document.createElement('div');
+                    balloon.className = 'heart-balloon';
+                    balloon.innerHTML = '❤️';
+                    
+                    // Random position at bottom
+                    const leftPos = Math.random() * 100;
+                    balloon.style.left = `${leftPos}vw`;
+                    
+                    // Random color
+                    const colorIndex = Math.floor(Math.random() * colors.length);
+                    balloon.style.color = colors[colorIndex];
+                    
+                    // Random size
+                    const size = Math.random() * 1.5 + 1.2;
+                    balloon.style.fontSize = `${size}rem`;
+                    
+                    // Random animation duration
+                    const duration = Math.random() * 2 + 4;
+                    balloon.style.animationDuration = `${duration}s`;
+                    
+                    // Add to page
+                    document.body.appendChild(balloon);
+                    
+                    // Remove after animation completes
+                    setTimeout(() => {
+                        balloon.remove();
+                    }, duration * 1000);
+                    
+                }, i * 150); // Stagger the creation
+            }
+        }
+        
+        // Scroll to Top Functionality
+        const scrollTopBtn = document.getElementById('scrollTopBtn');
+        
+        window.addEventListener('scroll', function() {
+            if (window.pageYOffset > 200) {
+                scrollTopBtn.classList.add('visible');
+            } else {
+                scrollTopBtn.classList.remove('visible');
+            }
+        });
+        
+        scrollTopBtn.addEventListener('click', function() {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+        
+        // Initial Animations
+        document.addEventListener('DOMContentLoaded', function() {
+            const names = document.querySelectorAll('.name');
+            const dateItems = document.querySelectorAll('.date-item');
+            const countdownItems = document.querySelectorAll('.countdown-item');
+            
+            // Animate names with delay
+            names.forEach((name, index) => {
+                name.style.opacity = '0';
+                name.style.transform = 'translateY(20px)';
+                
+                setTimeout(() => {
+                    name.style.transition = 'opacity 1s ease, transform 1s ease';
+                    name.style.opacity = '1';
+                    name.style.transform = 'translateY(0)';
+                }, 200 + (index * 300));
+            });
+            
+            // Animate date items with delay
+            dateItems.forEach((item, index) => {
+                item.style.opacity = '0';
+                item.style.transform = 'translateY(15px)';
+                
+                setTimeout(() => {
+                    item.style.transition = 'opacity 0.8s ease, transform 0.8s ease';
+                    item.style.opacity = '1';
+                    item.style.transform = 'translateY(0)';
+                }, 600 + (index * 200));
+            });
+            
+            // Animate countdown items with delay
+            countdownItems.forEach((item, index) => {
+                item.style.opacity = '0';
+                item.style.transform = 'scale(0.8)';
+                
+                setTimeout(() => {
+                    item.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+                    item.style.opacity = '1';
+                    item.style.transform = 'scale(1)';
+                }, 400 + (index * 150));
+            });
+            
+            // Add floating animation to some decorative elements
+            const floatingElements = document.querySelectorAll('.floating');
+            floatingElements.forEach((el, index) => {
+                el.style.animationDelay = `${index * 1.5}s`;
+            });
+        });
+        
+        // Auto-create some heart balloons on page load
+        setTimeout(() => {
+            createHeartBalloons();
+        }, 1500);
+    </script>
+</body>
+</html>
